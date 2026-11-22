@@ -40,7 +40,7 @@ export function request<T = any>(options: RequestOptions): Promise<T> {
           // 只清理「这次请求所用」的 token：登录竞态下迟到的 401 不能踢掉新 token
           if (userStore.token === tokenAtRequest) {
             userStore.clear()
-            uni.reLaunch({ url: '/pages/profile/profile' })
+            uni.reLaunch({ url: '/pages/login/login' })
           }
           reject(new Error(body.msg || '未登录'))
           return

@@ -268,6 +268,10 @@ function onPush(evt: PushEvent) {
 }
 
 onLoad((options: any) => {
+  if (!userStore.isLogin()) {
+    uni.reLaunch({ url: '/pages/login/login' })
+    return
+  }
   id.value = options.id
   uni.$on('push:event', onPush)
   load()

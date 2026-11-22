@@ -22,7 +22,8 @@ public class AuthController {
     private final AuthService authService;
     private final SocialService socialService;
 
-    public AuthController(AuthService authService, SocialService socialService) {
+    public AuthController(AuthService authService,
+                          SocialService socialService) {
         this.authService = authService;
         this.socialService = socialService;
     }

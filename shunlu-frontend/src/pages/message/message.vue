@@ -1,11 +1,6 @@
 <template>
   <view class="page">
-    <view v-if="!userStore.isLogin()" class="empty">
-      <text>请先到「我的」登录 / 注册</text>
-      <button class="btn" @click="goProfile">去登录</button>
-    </view>
-
-    <view v-else>
+    <view>
       <view class="card summary">
         <view class="big">通过带饭认识了 {{ data.friendCount || 0 }} 个朋友</view>
         <view class="muted small">私密统计，不做排行、不做对比</view>
@@ -242,6 +237,10 @@ onUnload(() => {
 })
 
 onShow(() => {
+  if (!userStore.isLogin()) {
+    uni.reLaunch({ url: '/pages/login/login' })
+    return
+  }
   load()
   loadNotices()
 })
@@ -252,10 +251,6 @@ async function respond(inv: any, accept: boolean) {
     uni.showToast({ title: accept ? '成为好友 🎉' : '已婉拒', icon: 'none' })
     await load()
   } catch (e) {}
-}
-
-function goProfile() {
-  uni.switchTab({ url: '/pages/profile/profile' })
 }
 </script>
 
@@ -280,6 +275,4 @@ function goProfile() {
 .notice.unread { background: #fff7ef; border: 1rpx solid #ffe1c9; }
 .unread-mark { color: #ff7a2f; font-size: 20rpx; margin-right: 8rpx; }
 .small-chip { padding: 8rpx 22rpx; font-size: 23rpx; }
-.empty { text-align: center; color: #b6aea0; padding: 120rpx 0; }
-.btn { margin-top: 40rpx; background: #ff7a2f; color: #fff; border-radius: 20rpx; font-weight: 600; }
 </style>

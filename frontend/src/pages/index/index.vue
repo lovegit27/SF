@@ -13,12 +13,7 @@
       </view>
     </view>
 
-    <view v-if="!userStore.isLogin()" class="empty">
-      <text>请先到「我的」登录 / 注册</text>
-      <button class="btn" @click="goProfile">去登录</button>
-    </view>
-
-    <view v-else>
+    <view>
       <view v-if="viewMode === 'ask' && mine.length > 0">
         <view class="section-title">我发布的 · {{ mine.length }}</view>
         <view v-for="o in mine" :key="'mine' + o.id" class="card" @click="openOrder(o.id)">
@@ -133,6 +128,10 @@ onUnload(() => {
 })
 
 onShow(() => {
+  if (!userStore.isLogin()) {
+    uni.reLaunch({ url: '/pages/login/login' })
+    return
+  }
   loadList()
 })
 
@@ -143,10 +142,6 @@ function onExpandChange(e: any) {
 
 function openOrder(id: number) {
   uni.navigateTo({ url: '/pages/order/order?id=' + id })
-}
-
-function goProfile() {
-  uni.switchTab({ url: '/pages/profile/profile' })
 }
 </script>
 

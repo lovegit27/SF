@@ -1,11 +1,6 @@
 <template>
   <view class="page">
-    <view v-if="!userStore.isLogin()" class="empty">
-      <text>请先到「我的」登录 / 注册</text>
-      <button class="btn" @click="goProfile">去登录</button>
-    </view>
-
-    <view v-else class="card">
+    <view class="card">
       <view class="label">选档口</view>
       <picker :range="stallNames" :value="stallIndex" @change="onStallChange">
         <view class="field">{{ stallNames[stallIndex] || '请选择档口' }}</view>
@@ -43,7 +38,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import { getStalls, createOrder } from '../../api/index'
 import { userStore } from '../../stores/user'
 
@@ -73,6 +68,12 @@ onLoad(() => {
       stalls.value = (data as any[]) || []
     })
     .catch(() => {})
+})
+
+onShow(() => {
+  if (!userStore.isLogin()) {
+    uni.reLaunch({ url: '/pages/login/login' })
+  }
 })
 
 function onStallChange(e: any) {
@@ -115,10 +116,6 @@ async function submit() {
     submitting.value = false
   }
 }
-
-function goProfile() {
-  uni.switchTab({ url: '/pages/profile/profile' })
-}
 </script>
 
 <style scoped>
@@ -129,5 +126,4 @@ function goProfile() {
 .switch-row { display: flex; align-items: center; margin-top: 28rpx; }
 .grow { flex: 1; font-size: 26rpx; color: #2b2620; }
 .btn { margin-top: 40rpx; background: #ff7a2f; color: #fff; border-radius: 20rpx; font-weight: 600; }
-.empty { text-align: center; color: #b6aea0; padding: 120rpx 0; }
 </style>
